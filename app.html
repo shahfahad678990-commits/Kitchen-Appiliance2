@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homixa | Premium Kitchen & Home Store</title>
+  <!-- Flowbite -->
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #111827;
+    }
+
+    /* NAVBAR STYLES */
+    .bg-neutral-primary { background-color: #111827; }
+    .bg-color { background-color: #111827; }
+    .text-fg-brand { color: #fbbf24; }
+    .bg-brand { background-color: #fbbf24; }
+    .text-brand { color: #fbbf24; }
+    .logo {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+    .bg-neutral-secondary-medium { background-color: #1f2937; }
+    .border-default-medium { border-color: #374151; }
+    .text-heading { color: #f9fafb; }
+    .text-body { color: #9ca3af; }
+    .bg-neutral-secondary-soft { background-color: #1e293b; }
+    .border-default { border-color: #374151; }
+    .rounded-base { border-radius: 0.75rem; }
+    
+    /* CATEGORY SLIDER (UNDER NAVBAR) */
+    .marquee {
+      overflow: hidden;
+      white-space: nowrap;
+      background: #1f2937;
+      padding: 12px 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      margin-top: 70px;
+    }
+    .marquee-content {
+      display: inline-block;
+      animation: scroll 20s linear infinite;
+    }
+    .item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 25px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      color: #fbbf24;
+    }
+    .item img {
+      width: 30px;
+      height: 30px;
+      filter: brightness(0) invert(1);
+    }
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee:hover .marquee-content {
+      animation-play-state: paused;
+    }
+    
+    /* AI CHATBOT STYLES - Fixed bottom right */
+    .chatbot-container {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      z-index: 1000;
+    }
+    .chat-toggle-btn {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      border: none;
+    }
+    .chat-toggle-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 10px 25px rgba(251,191,36,0.4);
+    }
+    .chat-toggle-btn svg {
+      width: 32px;
+      height: 32px;
+      stroke: white;
+      fill: none;
+    }
+    .chat-window {
+      position: fixed;
+      bottom: 95px;
+      right: 25px;
+      width: 350px;
+      height: 480px;
+      background: #1f2937;
+      border-radius: 20px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid #fbbf24;
+      z-index: 999;
+    }
+    .chat-window.hidden {
+      display: none;
+    }
+    .chat-header {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      padding: 15px;
+      color: #111827;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chat-header h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .close-chat {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: #111827;
+      font-weight: bold;
+    }
+    .chat-messages {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #111827;
+    }
+    .message {
+      max-width: 85%;
+      padding: 10px 12px;
+      border-radius: 18px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .bot-message {
+      background: #374151;
+      color: #f9fafb;
+      align-self: flex-start;
+      border-bottom-left-radius: 5px;
+    }
+    .user-message {
+      background: #fbbf24;
+      color: #111827;
+      align-self: flex-end;
+      border-bottom-right-radius: 5px;
+    }
+    .chat-input-area {
+      display: flex;
+      padding: 12px;
+      background: #1e293b;
+      border-top: 1px solid #374151;
+      gap: 8px;
+    }
+    .chat-input-area input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 25px;
+      border: none;
+      background: #374151;
+      color: white;
+      outline: none;
+    }
+    .chat-input-area input::placeholder {
+      color: #9ca3af;
+    }
+    .chat-input-area button {
+      background: #fbbf24;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #111827;
+    }
+    .typing-indicator {
+      display: flex;
+      gap: 4px;
+      padding: 8px 12px;
+      background: #374151;
+      border-radius: 18px;
+      width: fit-content;
+    }
+    .typing-indicator span {
+      width: 6px;
+      height: 6px;
+      background: #fbbf24;
+      border-radius: 50%;
+      animation: blink 1.4s infinite;
+    }
+    .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes blink {
+      0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+      30% { opacity: 1; transform: translateY(-4px); }
+    }
+    @media (max-width: 500px) {
+      .chat-window { width: 300px; height: 450px; right: 15px; bottom: 85px; }
+      .chat-toggle-btn { width: 55px; height: 55px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="bg-neutral-primary fixed w-full z-20 top-0 start-0 border-b border-default bg-color">
+  <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+    <a href="#" class="flex items-center space-x-1 rtl:space-x-reverse">
+      <img src="./asset/logo.png" class="h-12" alt="Homixa Logo" onerror="this.src='https://placehold.co/48x48?text=H'"/>
+      <span class="self-center text-xl text-heading font-bold whitespace-nowrap logo">Homixa</span>
+    </a>
+    <div class="flex items-center md:order-2">
+      <button type="button" data-collapse-toggle="navbar-search" aria-controls="navbar-search" aria-expanded="false" class="flex items-center justify-center md:hidden text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-2 focus:ring-neutral-tertiary font-medium leading-5 rounded-base text-sm w-10 h-10 focus:outline-none">
+        <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+        <span class="sr-only">Search</span>
+      </button>
+      <div class="relative hidden md:block">
+        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+          <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+        </div>
+        <input type="text" id="input-group-1" class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-2.5 py-2 shadow-xs placeholder:text-body" placeholder="Search products...">
+      </div>
+      <button data-collapse-toggle="navbar-search" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary" aria-controls="navbar-search" aria-expanded="false">
+        <span class="sr-only">Open main menu</span>
+        <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"/></svg>
+      </button>
+    </div>
+    <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-search">
+      <div class="relative mt-3 md:hidden">
+        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+          <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+        </div>
+        <input type="text" id="input-group-1-mobile" class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-2.5 py-2 shadow-xs placeholder:text-body" placeholder="Search">
+      </div>
+      <ul class="font-bold flex flex-col p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary text-white">
+        <li><a href="#" class="block py-2 px-3 text-white font-bold bg-brand rounded border-b-4 border-yellow-500 md:bg-transparent md:text-fg-brand md:p-0" aria-current="page">Home</a></li>
+        <li><a href="about.html" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0">About us</a></li>
+        <li><a href="shop.html" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0">Shop</a></li>
+        <li><a href="contact.html" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0">Contact us</a></li>
+        <li><a href="testinomial.html" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0">Testimonials</a></li>
+        <button class="text-yellow-400 hover:text-yellow-300 transition"><svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg></button>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- CATEGORY SLIDER -->
+<div class="marquee">
+  <div class="marquee-content">
+    <div class="item"><img src="https://img.icons8.com/ios/100/fridge.png"/> Refrigeration</div>
+    <div class="item"><img src="https://img.icons8.com/ios/100/blender.png"/> Appliances</div>
+    <div class="item"><img src="https://img.icons8.com/ios/100/box.png"/> Food Storage</div>
+    <div class="item"><img src="https://img.icons8.com/ios/100/knife.png"/> Knives & Tools</div>
+    <div class="item"><img src="https://img.icons8.com/ios/100/washing-machine.png"/> Laundry</div>
+    <div class="item"><img src="https://img.icons8.com/ios/100/settings.png"/> Accessories</div>
+    <div class="item"><img src="https://img.icons8.com/ios/100/fridge.png"/> Refrigeration</div>
+    <div class="item"><img src="https://img.icons8.com/ios/100/blender.png"/> Appliances</div>
+    <div class="item"><img src="https://img.icons8.com/ios/100/box.png"/> Food Storage</div>
+    <div class="item"><img src="https://img.icons8.com/ios/100/knife.png"/> Knives & Tools</div>
+    <div class="item"><img src="https://img.icons8.com/ios/100/washing-machine.png"/> Laundry</div>
+    <div class="item"><img src="https://img.icons8.com/ios/100/settings.png"/> Accessories</div>
+  </div>
+</div>
+
+<!-- HERO SECTION -->
+<section class="text-gray-400 bg-gray-900 body-font pt-8">
+  <div class="container mx-auto flex px-5 py-16 md:flex-row flex-col items-center">
+    <div class="lg:flex-grow md:w-1/2 lg:pr-24 md:pr-16 flex flex-col md:items-start md:text-left mb-16 md:mb-0 items-center text-center">
+      <h1 class="title-font sm:text-4xl text-3xl mb-4 font-medium text-white">Master the Art of Home Essentials.</h1>
+      <p class="mb-8 leading-relaxed">Copper mug try-hard pitchfork pour-over freegan heirloom neutra air plant cold-pressed tacos poke beard tote bag. Heirloom echo park mlkshk tote bag selvage hot chicken authentic tumeric truffaut hexagon try-hard chambray.</p>
+      <div class="flex justify-center">
+        <button class="inline-flex text-white bg-yellow-500 border-1 border-white py-2 px-6 focus:outline-none hover:bg-yellow-600 rounded-lg text-lg shadow-lg transition">Shop Now</button>
+        <button class="ml-4 inline-flex text-white bg-gray-800 border-1 border-white py-2 px-6 focus:outline-none hover:bg-gray-700 rounded-lg text-lg shadow-lg transition">Explore</button>
+      </div>
+    </div>
+    <div class="lg:max-w-lg lg:w-full md:w-1/2 w-5/6 border-4 border-gray-500 shadow-lg shadow-yellow-500/50 hover:shadow-yellow-500/75 hover:scale-105 transition duration-300 rounded-lg">
+      <img class="object-cover object-center rounded" alt="hero" src="./asset/hero.png" onerror="this.src='https://placehold.co/500x400?text=Homixa'">
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT CARDS SECTION -->
+<section class="text-black bg-white body-font">
+  <div class="container px-5 py-16 mx-auto">
+    <div class="flex flex-col" data-aos="fade-up">
+      <div class="h-1 bg-gray-800 rounded overflow-hidden"><div class="w-24 h-full bg-yellow-500"></div></div>
+      <div class="flex flex-wrap sm:flex-row flex-col py-6 mb-8">
+        <h1 class="sm:w-2/5 font-bold title-font text-3xl mb-2 sm:mb-0 text-gray-900">Crafted with Excellent Material.</h1>
+        <p class="sm:w-3/5 leading-relaxed text-base sm:pl-10 pl-0 text-gray-600">Street art subway tile salvia four dollar toast bitters selfies quinoa yuccie synth meditation iPhone intelligentsia prism tofu.</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap sm:-m-4 -mx-4 -mb-10 -mt-4">
+      <div class="p-4 md:w-1/3 sm:mb-0 mb-6 shadow-lg shadow-yellow-500/50 hover:shadow-yellow-500/75 hover:scale-105 transition duration-300 rounded-lg bg-white">
+        <div class="rounded-lg h-64 overflow-hidden"><img alt="content" class="object-cover object-center h-full w-full" src="./asset/1.jpg" onerror="this.src='https://placehold.co/400x300?text=Cookware'"></div>
+        <h2 class="text-xl font-medium title-font text-gray-900 mt-5">Shooting Stars</h2>
+        <p class="text-base leading-relaxed mt-2 text-gray-600">Swag shoindxgoitch literally meditation subway tile tumblr cold-pressed.</p>
+        <button class="text-green-800 inline-flex items-center mt-3 border border-green-800 hover:bg-green-800 hover:text-white rounded-lg shadow-lg px-5 font-bold mb-5">Add to Cart
+          <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+      <div class="p-4 md:w-1/3 sm:mb-0 mb-6 shadow-lg shadow-yellow-500/50 hover:shadow-yellow-500/75 hover:scale-105 transition duration-300 rounded-lg bg-white">
+        <div class="rounded-lg h-64 overflow-hidden"><img alt="content" class="object-cover object-center h-full w-full" src="./asset/2.jpg" onerror="this.src='https://placehold.co/400x300?text=Appliances'"></div>
+        <h2 class="text-xl font-medium title-font text-gray-900 mt-5">The Catalyzer</h2>
+        <p class="text-base leading-relaxed mt-2 text-gray-600">Swag shoindxigoitch literally meditation subway tile tumblr cold-pressed.</p>
+        <button class="text-green-800 inline-flex items-center mt-3 border border-green-800 hover:bg-green-800 hover:text-white rounded-lg shadow-lg px-5 font-bold mb-5">Add to Cart
+          <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+      <div class="p-4 md:w-1/3 sm:mb-0 mb-6 shadow-lg shadow-yellow-500/50 hover:shadow-yellow-500/75 hover:scale-105 transition duration-300 rounded-lg bg-white">
+        <div class="rounded-lg h-64 overflow-hidden"><img alt="content" class="object-cover object-center h-full w-full" src="./asset/3.jpg" onerror="this.src='https://placehold.co/400x300?text=Storage'"></div>
+        <h2 class="text-xl font-medium title-font text-gray-900 mt-5">The 400 Blows</h2>
+        <p class="text-base leading-relaxed mt-2 text-gray-600">Swag shoindegoitch literally meditation subway tile tumblr cold-pressed.</p>
+        <button class="text-green-800 inline-flex items-center mt-3 border border-green-800 hover:bg-green-800 hover:text-white rounded-lg shadow-lg px-5 font-bold mb-5">Add to Cart
+          <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-white bg-gray-900 body-font" data-aos="fade-up">
+  <div class="container px-5 py-16 mx-auto flex md:items-start md:flex-row md:flex-nowrap flex-wrap flex-col">
+    <div class="w-64 flex-shrink-0 md:mx-0 mx-auto text-center md:text-left">
+      <a class="flex title-font font-medium items-center md:justify-start justify-center text-white">
+        <img src="./asset/logo.png" class="h-12" alt="logo" onerror="this.src='https://placehold.co/48x48?text=H'">
+        <span class="text-xl ml-2 logo font-extrabold">Homixa</span>
+      </a>
+      <p class="mt-2 text-sm text-gray-300">Your one-stop shop for kitchen, appliances & home essentials.</p>
+    </div>
+    <div class="flex-grow flex flex-wrap md:pl-20 mt-10 md:mt-0 text-center md:text-left">
+      <div class="lg:w-1/3 md:w-1/2 w-full px-4">
+        <h2 class="title-font font-medium text-yellow-400 tracking-widest text-sm mb-3">KITCHEN</h2>
+        <nav class="list-none mb-10"><li><a class="hover:text-yellow-400 cursor-pointer">Cookware</a></li><li><a class="hover:text-yellow-400 cursor-pointer">Knives & Tools</a></li><li><a class="hover:text-yellow-400 cursor-pointer">Food Storage</a></li></nav>
+      </div>
+      <div class="lg:w-1/3 md:w-1/2 w-full px-4">
+        <h2 class="title-font font-medium text-yellow-400 tracking-widest text-sm mb-3">APPLIANCES</h2>
+        <nav class="list-none mb-10"><li><a class="hover:text-yellow-400 cursor-pointer">Refrigeration</a></li><li><a class="hover:text-yellow-400 cursor-pointer">Kitchen Appliances</a></li><li><a class="hover:text-yellow-400 cursor-pointer">Home Appliances</a></li></nav>
+      </div>
+      <div class="lg:w-1/3 md:w-1/2 w-full px-4">
+        <h2 class="title-font font-medium text-yellow-400 tracking-widest text-sm mb-3">HOME ESSENTIALS</h2>
+        <nav class="list-none mb-10"><li><a class="hover:text-yellow-400 cursor-pointer">Laundry</a></li><li><a class="hover:text-yellow-400 cursor-pointer">Accessories</a></li><li><a class="hover:text-yellow-400 cursor-pointer">Other Essentials</a></li></nav>
+      </div>
+    </div>
+  </div>
+  <div class="bg-gray-800 bg-opacity-75">
+    <div class="container mx-auto py-4 px-5 flex flex-wrap flex-col sm:flex-row">
+      <p class="text-gray-400 text-sm text-center sm:text-left">© 2026 Homixa — All Rights Reserved</p>
+      <span class="inline-flex sm:ml-auto mt-2 sm:mt-0 justify-center sm:justify-start gap-4">
+        <a class="text-yellow-400 hover:text-white cursor-pointer">FB</a>
+        <a class="ml-3 text-yellow-400 hover:text-white cursor-pointer">TW</a>
+        <a class="ml-3 text-yellow-400 hover:text-white cursor-pointer">IG</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- AI CHATBOT - Fixed Bottom Right -->
+<div class="chatbot-container">
+  <div class="chat-toggle-btn" id="chatToggleBtn">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      <path d="M8 10h.01M12 10h.01M16 10h.01"></path>
+    </svg>
+  </div>
+  <div class="chat-window hidden" id="chatWindow">
+    <div class="chat-header">
+      <h3>🤖 Homixa Assistant</h3>
+      <button class="close-chat" id="closeChatBtn">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot-message">👋 Hi! I'm your Homixa assistant. Ask me about Cookware, Refrigeration, Appliances, Food Storage, Knives & Tools, Laundry, or Accessories!</div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Ask me anything..." autocomplete="off">
+      <button id="sendChatBtn">Send</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+  
+  // AI Chatbot Logic - Smart responses for kitchen categories
+  const chatToggle = document.getElementById('chatToggleBtn');
+  const chatWindow = document.getElementById('chatWindow');
+  const closeChat = document.getElementById('closeChatBtn');
+  const chatMessages = document.getElementById('chatMessages');
+  const chatInput = document.getElementById('chatInput');
+  const sendBtn = document.getElementById('sendChatBtn');
+  
+  function toggleChat() {
+    chatWindow.classList.toggle('hidden');
+  }
+  
+  chatToggle.addEventListener('click', toggleChat);
+  closeChat.addEventListener('click', toggleChat);
+  
+  function addMessage(text, isUser) {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
+    msgDiv.textContent = text;
+    chatMessages.appendChild(msgDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+  
+  function showTypingIndicator() {
+    const typingDiv = document.createElement('div');
+    typingDiv.className = 'typing-indicator';
+    typingDiv.id = 'typingIndicator';
+    typingDiv.innerHTML = '<span></span><span></span><span></span>';
+    chatMessages.appendChild(typingDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+  
+  function removeTypingIndicator() {
+    const indicator = document.getElementById('typingIndicator');
+    if (indicator) indicator.remove();
+  }
+  
+  // AI Response Generator based on keywords (Cookware, Refrigeration, Appliances, Food Storage, Knives, Laundry, Accessories)
+  function getBotResponse(userMsg) {
+    const msg = userMsg.toLowerCase();
+    if (msg.includes('cookware') || msg.includes('pan') || msg.includes('pot')) {
+      return "🍳 Our Cookware collection includes premium stainless steel sets, non-stick fry pans, cast iron skillets, and Dutch ovens. All are durable and heat-efficient! Would you like specific recommendations?";
+    }
+    if (msg.includes('refrigeration') || msg.includes('fridge') || msg.includes('refrigerator') || msg.includes('cooler')) {
+      return "❄️ Explore our Refrigeration range: French door refrigerators, side-by-side, mini fridges, and wine coolers. Energy-efficient and stylish. Need help choosing the right size?";
+    }
+    if (msg.includes('appliance') || msg.includes('air fryer') || msg.includes('mixer') || msg.includes('blender') || msg.includes('microwave')) {
+      return "⚡ Our Appliances category features air fryers, stand mixers, blenders, coffee makers, and more. Top brands with warranty. Which appliance are you looking for?";
+    }
+    if (msg.includes('storage') || msg.includes('container') || msg.includes('food storage') || msg.includes('airtight')) {
+      return "🥡 Keep your kitchen organized with our Food Storage solutions: glass containers, vacuum sealers, BPA-free lids, and pantry jars. Freshness guaranteed!";
+    }
+    if (msg.includes('knife') || msg.includes('knives') || msg.includes('tool') || msg.includes('utensil') || msg.includes('cutting')) {
+      return "🔪 Our Knives & Tools section includes professional chef knives, knife blocks, silicone utensils, peelers, and graters. High-carbon German steel for precision.";
+    }
+    if (msg.includes('laundry') || msg.includes('washer') || msg.includes('dryer') || msg.includes('washing')) {
+      return "🧺 Upgrade your laundry routine with our washers, dryers, steamers, and ironing boards. Energy-efficient and smart features available!";
+    }
+    if (msg.includes('accessories') || msg.includes('apron') || msg.includes('cutting board') || msg.includes('mitt') || msg.includes('towel')) {
+      return "✨ Discover beautiful kitchen accessories: bamboo cutting boards, chef aprons, oven mitts, kitchen towels, and spice racks. Style meets functionality!";
+    }
+    if (msg.includes('hello') || msg.includes('hi') || msg.includes('hey')) {
+      return "Hello! Welcome to Homixa. I can help you find the best Cookware, Refrigeration, Appliances, Food Storage, Knives, Laundry, and Accessories. What can I assist you with today?";
+    }
+    if (msg.includes('price') || msg.includes('cost') || msg.includes('cheap') || msg.includes('expensive')) {
+      return "💰 We offer products for every budget! From affordable essentials to premium collections. Which category interests you? (Cookware, Refrigeration, Appliances, etc.)";
+    }
+    if (msg.includes('delivery') || msg.includes('shipping') || msg.includes('return')) {
+      return "🚚 We provide free shipping on orders over $50, easy returns within 30 days, and fast delivery across all categories. Need specific details?";
+    }
+    return "Thank you for reaching out! I'm your Homixa assistant. Please ask about our categories: 🍳 Cookware, ❄️ Refrigeration, ⚡ Appliances, 🥡 Food Storage, 🔪 Knives & Tools, 🧺 Laundry, or ✨ Accessories. How can I help?";
+  }
+  
+  async function sendMessage() {
+    const message = chatInput.value.trim();
+    if (!message) return;
+    addMessage(message, true);
+    chatInput.value = '';
+    showTypingIndicator();
+    setTimeout(() => {
+      removeTypingIndicator();
+      const reply = getBotResponse(message);
+      addMessage(reply, false);
+    }, 600);
+  }
+  
+  sendBtn.addEventListener('click', sendMessage);
+  chatInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') sendMessage();
+  });
+  
+  // Search bar alert
+  const searchInputs = document.querySelectorAll('#input-group-1, #input-group-1-mobile');
+  searchInputs.forEach(input => {
+    input.addEventListener('keypress', function(e) {
+      if(e.key === 'Enter') {
+        let query = this.value.trim();
+        if(query) Swal.fire({ title: 'Search Homixa', text: `Searching for "${query}" across all categories.`, icon: 'info', background: '#1f2937', color: '#fff' });
+        else Swal.fire({ text: 'Enter a product or category', icon: 'warning', background: '#1f2937' });
+      }
+    });
+  });
+  
+  // Add to cart alerts
+  document.querySelectorAll('.text-green-800').forEach(btn => {
+    btn.addEventListener('click', () => {
+      Swal.fire({ title: 'Added to Cart!', text: 'Item added successfully. Continue shopping!', icon: 'success', background: '#1f2937', color: '#fff', timer: 1500, showConfirmButton: false });
+    });
+  });
+  
+  console.log("Homixa AI Chatbot active — Categories: Cookware, Refrigeration, Appliances, Food Storage, Knives & Tools, Laundry, Accessories");
+</script>
+</body>
+</html>

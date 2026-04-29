@@ -1,0 +1,393 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍽kitchen store</title>
+     <!-- flowbite -->
+   <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+ <link rel="stylesheet" href="style.css">
+ <!-- sweetalert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <style>
+    body{
+      overflow-x: hidden;
+    }
+  </style>
+ </head>
+ <body>
+
+  <!-- NAVBAR -->
+   
+
+<nav class="bg-neutral-primary fixed w-full z-20 top-0 start-0 border-b border-default bg-color">
+  <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+  <a href="index.html" class="flex items-center space-x-1 rtl:space-x-reverse">
+      <img src="./asset/logo.png" class="h-12 "  />
+      <span class="self-center text-xl text-heading font-bold whitespace-nowrap logo text-white">Homixa</span>
+  </a>
+  <div class="flex items-center md:order-2">
+    <button type="button" data-collapse-toggle="navbar-search" aria-controls="navbar-search" aria-expanded="false" class="flex items-center justify-center md:hidden text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-2 focus:ring-neutral-tertiary font-medium leading-5 rounded-base text-sm w-10 h-10 focus:outline-none">
+      <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+      <span class="sr-only">Search</span>
+    </button>
+    <label for="input-group-1" class="sr-only">Your Email</label>
+    <div class="relative hidden md:block">
+      <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+        <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+      </div>
+      <input type="text" id="input-group-1" class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-2.5 py-2 shadow-xs placeholder:text-body" placeholder="Search">
+    </div>
+    <button data-collapse-toggle="navbar-search" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary" aria-controls="navbar-search" aria-expanded="false">
+        <span class="sr-only">Open main menu</span>
+        <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"/></svg>
+    </button>
+  </div>
+    <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-search">
+      <div class="relative mt-3 md:hidden">
+        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+          <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+        </div>
+        <input type="text" id="input-group-1" class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-2.5 py-2 shadow-xs placeholder:text-body" placeholder="Search">
+      </div>
+      <ul class="font-bold flex flex-col p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary text-white">
+        <li>
+          <a href="index.html" class="block py-2 px-3 text-white font-bold  bg-brand rounded   md:bg-transparent md:text-fg-brand md:p-0" aria-current="page">Home</a>
+        </li>
+        <li>
+          <a href="about.html" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">About us</a>
+        </li>
+         <li>
+          <a href="shop.html" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent  ">Shop</a>
+        </li>
+        
+        <li>
+          <a href="contact.html" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Contact us</a>
+        </li>
+        <li>
+          <a href="testinomial.html" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent active">Testimonials</a>
+        </li>
+              <!-- add to cart icon -->
+       <button><svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg></button>
+      </ul>
+    </div>
+  </div>
+</nav>
+    <!-- AI CHATBOT - Fixed Bottom Right -->
+<div class="chatbot-container">
+  <div class="chat-toggle-btn" id="chatToggleBtn">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <img src="./asset/roboy.png" alt="" class="robot">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      <path d="M8 10h.01M12 10h.01M16 10h.01"></path>
+    </svg>
+  </div>
+  <div class="chat-window hidden" id="chatWindow">
+    <div class="chat-header">
+      <h3>🤖 Homixa Assistant</h3>
+      <button class="close-chat" id="closeChatBtn">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot-message">👋 Hi! I'm your Homixa assistant. Ask me about Cookware, Refrigeration, Appliances, Food Storage, Knives & Tools, Laundry, or Accessories!</div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Ask me anything..." autocomplete="off">
+      <button id="sendChatBtn">Send</button>
+    </div>
+  </div>
+</div>
+<!-- TESTIMONIALS SECTION 1 - -->
+<section class="text-gray-400 bg-gray-900 body-font">
+    <div class="container px-5 py-12 mx-auto">
+        <h2 class="text-2xl mt-20 font-bold text-white text-center mb-8" data-aos="fade-down">⭐ Featured Reviews</h2>
+        <div class="flex flex-wrap -m-4">
+            <!-- Testimonial 1 - Cookware -->
+            <div class="p-4 md:w-1/2 w-full" data-aos="fade-right">
+                <div class="h-full bg-gray-800 bg-opacity-60 p-8 rounded-2xl testimonial-card">
+                    <div class="flex items-center mb-4">
+                        <div class="star-rating flex">
+                            ★★★★★
+                        </div>
+                        <span class="ml-2 text-sm text-yellow-400">5.0</span>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="block w-8 h-8 text-yellow-500 opacity-50 mb-4" viewBox="0 0 975.036 975.036">
+                        <path d="M925.036 57.197h-304c-27.6 0-50 22.4-50 50v304c0 27.601 22.4 50 50 50h145.5c-1.9 79.601-20.4 143.3-55.4 191.2-27.6 37.8-69.399 69.1-125.3 93.8-25.7 11.3-36.8 41.7-24.8 67.101l36 76c11.6 24.399 40.3 35.1 65.1 24.399 66.2-28.6 122.101-64.8 167.7-108.8 55.601-53.7 93.7-114.3 114.3-181.9 20.601-67.6 30.9-159.8 30.9-276.8v-239c0-27.599-22.401-50-50-50z"></path>
+                    </svg>
+                    <p class="leading-relaxed mb-6 text-gray-300">"The stainless steel cookware set from Homixa is absolutely amazing! Even heat distribution, durable construction, and they look beautiful in my kitchen. I've recommended them to all my chef friends. Best investment for my kitchen!"</p>
+                    <div class="flex items-center justify-between">
+                        <a class="inline-flex items-center">
+                            <img alt="testimonial" src="https://randomuser.me/api/portraits/women/68.jpg" class="w-12 h-12 rounded-full object-cover object-center border-2 border-yellow-500">
+                            <span class="flex-grow flex flex-col pl-4">
+                                <span class="title-font font-medium text-white">Sarah Johnson</span>
+                                <span class="text-yellow-400 text-sm">⭐⭐⭐⭐⭐ Home Chef</span>
+                            </span>
+                        </a>
+                        <span class="px-3 py-1 bg-yellow-500 bg-opacity-20 rounded-full text-yellow-400 text-xs font-semibold">🍳 Cookware</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Testimonial 2 - Refrigeration -->
+            <div class="p-4 md:w-1/2 w-full" data-aos="fade-left">
+                <div class="h-full bg-gray-800 bg-opacity-60 p-8 rounded-2xl testimonial-card">
+                    <div class="flex items-center mb-4">
+                        <div class="star-rating flex">
+                            ★★★★☆
+                        </div>
+                        <span class="ml-2 text-sm text-yellow-400">4.8</span>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="block w-8 h-8 text-yellow-500 opacity-50 mb-4" viewBox="0 0 975.036 975.036">
+                        <path d="M925.036 57.197h-304c-27.6 0-50 22.4-50 50v304c0 27.601 22.4 50 50 50h145.5c-1.9 79.601-20.4 143.3-55.4 191.2-27.6 37.8-69.399 69.1-125.3 93.8-25.7 11.3-36.8 41.7-24.8 67.101l36 76c11.6 24.399 40.3 35.1 65.1 24.399 66.2-28.6 122.101-64.8 167.7-108.8 55.601-53.7 93.7-114.3 114.3-181.9 20.601-67.6 30.9-159.8 30.9-276.8v-239c0-27.599-22.401-50-50-50z"></path>
+                    </svg>
+                    <p class="leading-relaxed mb-6 text-gray-300">"The French door refrigerator we bought is a game-changer! Energy efficient, spacious, and the smart features are incredible. Our food stays fresh longer and the ice maker works perfectly. Homixa delivery was prompt and professional."</p>
+                    <div class="flex items-center justify-between">
+                        <a class="inline-flex items-center">
+                            <img alt="testimonial" src="https://randomuser.me/api/portraits/men/32.jpg" class="w-12 h-12 rounded-full object-cover object-center border-2 border-yellow-500">
+                            <span class="flex-grow flex flex-col pl-4">
+                                <span class="title-font font-medium text-white">Michael Chen</span>
+                                <span class="text-yellow-400 text-sm">⭐⭐⭐⭐⭐ Homeowner</span>
+                            </span>
+                        </a>
+                        <span class="px-3 py-1 bg-yellow-500 bg-opacity-20 rounded-full text-yellow-400 text-xs font-semibold">❄️ Refrigeration</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS SECTION 2 -  -->
+<section class="text-gray-400 bg-gray-900 body-font">
+    <div class="container px-5 py-12 mx-auto">
+        <h2 class="text-2xl font-bold text-white text-center mb-8" data-aos="fade-up">💬 Customer Stories</h2>
+        <div class="flex flex-wrap -m-4">
+            <!-- Testimonial - Appliances -->
+            <div class="lg:w-1/3 lg:mb-0 mb-6 p-4" data-aos="zoom-in" data-aos-delay="100">
+                <div class="h-full text-center bg-gray-800 bg-opacity-40 p-6 rounded-2xl testimonial-card">
+                    <img alt="testimonial" class="w-20 h-20 mb-4 object-cover object-center rounded-full inline-block border-2 border-yellow-500" src="https://randomuser.me/api/portraits/women/45.jpg">
+                    <div class="star-rating text-yellow-400 text-sm mb-2">★★★★★</div>
+                    <p class="leading-relaxed text-gray-300">"The digital air fryer has completely changed how I cook! It's so easy to use, food comes out crispy and healthy. My family loves it. Homixa's customer service was excellent too!"</p>
+                    <span class="inline-block h-1 w-10 rounded bg-yellow-500 mt-4 mb-3"></span>
+                    <h2 class="text-white font-medium title-font tracking-wider text-sm">Emma Rodriguez</h2>
+                    <p class="text-yellow-400 text-xs">Verified Buyer</p>
+                    <span class="inline-block mt-2 px-3 py-1 bg-yellow-500 bg-opacity-20 rounded-full text-yellow-400 text-xs">⚡ Appliances</span>
+                </div>
+            </div>
+            <!-- Testimonial - Food Storage -->
+            <div class="lg:w-1/3 lg:mb-0 mb-6 p-4" data-aos="zoom-in" data-aos-delay="200">
+                <div class="h-full text-center bg-gray-800 bg-opacity-40 p-6 rounded-2xl testimonial-card">
+                    <img alt="testimonial" class="w-20 h-20 mb-4 object-cover object-center rounded-full inline-block border-2 border-yellow-500" src="https://randomuser.me/api/portraits/men/55.jpg">
+                    <div class="star-rating text-yellow-400 text-sm mb-2">★★★★★</div>
+                    <p class="leading-relaxed text-gray-300">"The glass food storage containers are premium quality. Airtight seals keep everything fresh, and they're microwave and oven safe. My pantry has never been so organized!"</p>
+                    <span class="inline-block h-1 w-10 rounded bg-yellow-500 mt-4 mb-3"></span>
+                    <h2 class="text-white font-medium title-font tracking-wider text-sm">David Kim</h2>
+                    <p class="text-yellow-400 text-xs">Meal Prep Expert</p>
+                    <span class="inline-block mt-2 px-3 py-1 bg-yellow-500 bg-opacity-20 rounded-full text-yellow-400 text-xs">🥡 Food Storage</span>
+                </div>
+            </div>
+            <!-- Testimonial - Knives & Tools -->
+            <div class="lg:w-1/3 lg:mb-0 p-4" data-aos="zoom-in" data-aos-delay="300">
+                <div class="h-full text-center bg-gray-800 bg-opacity-40 p-6 rounded-2xl testimonial-card">
+                    <img alt="testimonial" class="w-20 h-20 mb-4 object-cover object-center rounded-full inline-block border-2 border-yellow-500" src="https://randomuser.me/api/portraits/men/41.jpg">
+                    <div class="star-rating text-yellow-400 text-sm mb-2">★★★★★</div>
+                    <p class="leading-relaxed text-gray-300">"The premium knife set is razor sharp and stays that way! The ergonomic handles make cutting a pleasure. As a professional chef, I highly recommend Homixa's knives."</p>
+                    <span class="inline-block h-1 w-10 rounded bg-yellow-500 mt-4 mb-3"></span>
+                    <h2 class="text-white font-medium title-font tracking-wider text-sm">James Wilson</h2>
+                    <p class="text-yellow-400 text-xs">Professional Chef</p>
+                    <span class="inline-block mt-2 px-3 py-1 bg-yellow-500 bg-opacity-20 rounded-full text-yellow-400 text-xs">🔪 Knives & Tools</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS SECTION 3 -  -->
+<section class="text-gray-400 bg-gray-900 body-font">
+    <div class="container px-5 py-12 mx-auto">
+        <div class="flex flex-wrap -m-4">
+            <!-- Laundry Testimonial -->
+            <div class="p-4 md:w-1/2 w-full" data-aos="fade-right">
+                <div class="h-full bg-gray-800 bg-opacity-60 p-8 rounded-2xl testimonial-card">
+                    <div class="flex items-center mb-4">
+                        <div class="star-rating flex text-yellow-400">★★★★★</div>
+                    </div>
+                    <p class="leading-relaxed mb-6 text-gray-300">"The washer and dryer set is incredibly efficient and quiet. Our utility bills have decreased and clothes come out spotless. Homixa's installation team was professional and helpful. Highly recommend!"</p>
+                    <div class="flex items-center justify-between">
+                        <a class="inline-flex items-center">
+                            <img alt="testimonial" src="https://randomuser.me/api/portraits/women/33.jpg" class="w-12 h-12 rounded-full object-cover object-center border-2 border-yellow-500">
+                            <span class="flex-grow flex flex-col pl-4">
+                                <span class="title-font font-medium text-white">Lisa Martinez</span>
+                                <span class="text-yellow-400 text-sm">⭐⭐⭐⭐⭐ Happy Customer</span>
+                            </span>
+                        </a>
+                        <span class="px-3 py-1 bg-yellow-500 bg-opacity-20 rounded-full text-yellow-400 text-xs font-semibold">🧺 Laundry</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Accessories Testimonial -->
+            <div class="p-4 md:w-1/2 w-full" data-aos="fade-left">
+                <div class="h-full bg-gray-800 bg-opacity-60 p-8 rounded-2xl testimonial-card">
+                    <div class="flex items-center mb-4">
+                        <div class="star-rating flex text-yellow-400">★★★★★</div>
+                    </div>
+                    <p class="leading-relaxed mb-6 text-gray-300">"The bamboo cutting board set and apron are beautiful and functional. The quality is outstanding - no warping, easy to clean. Also love the silicone utensil set! Homixa's accessories are top-notch."</p>
+                    <div class="flex items-center justify-between">
+                        <a class="inline-flex items-center">
+                            <img alt="testimonial" src="https://randomuser.me/api/portraits/women/90.jpg" class="w-12 h-12 rounded-full object-cover object-center border-2 border-yellow-500">
+                            <span class="flex-grow flex flex-col pl-4">
+                                <span class="title-font font-medium text-white">Olivia Taylor</span>
+                                <span class="text-yellow-400 text-sm">⭐⭐⭐⭐⭐ Interior Designer</span>
+                            </span>
+                        </a>
+                        <span class="px-3 py-1 bg-yellow-500 bg-opacity-20 rounded-full text-yellow-400 text-xs font-semibold">✨ Accessories</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ADDITIONAL TESTIMONIALS -  -->
+<section class="text-gray-400 bg-gray-900 body-font">
+    <div class="container px-5 py-12 mx-auto">
+        <div class="flex flex-wrap -m-4">
+            <div class="p-4 lg:w-1/3 w-full" data-aos="fade-up" data-aos-delay="100">
+                <div class="h-full bg-gray-800 bg-opacity-40 p-6 rounded-2xl testimonial-card text-center">
+                    <div class="star-rating text-yellow-400 mb-2">★★★★★</div>
+                    <p class="text-gray-300">"The stand mixer is powerful and looks stunning on my countertop. Baked goods have never been better! Homixa offers premium quality at fair prices."</p>
+                    <h3 class="text-white font-semibold mt-4">- Priya Sharma</h3>
+                    <span class="text-xs text-yellow-400">⚡ Appliances</span>
+                </div>
+            </div>
+            <div class="p-4 lg:w-1/3 w-full" data-aos="fade-up" data-aos-delay="200">
+                <div class="h-full bg-gray-800 bg-opacity-40 p-6 rounded-2xl testimonial-card text-center">
+                    <div class="star-rating text-yellow-400 mb-2">★★★★★</div>
+                    <p class="text-gray-300">"The wine cooler is perfect for my collection. Temperature control is precise and it looks elegant. Great addition to my home bar."</p>
+                    <h3 class="text-white font-semibold mt-4">- Robert Thompson</h3>
+                    <span class="text-xs text-yellow-400">❄️ Refrigeration</span>
+                </div>
+            </div>
+            <div class="p-4 lg:w-1/3 w-full" data-aos="fade-up" data-aos-delay="300">
+                <div class="h-full bg-gray-800 bg-opacity-40 p-6 rounded-2xl testimonial-card text-center">
+                    <div class="star-rating text-yellow-400 mb-2">★★★★☆</div>
+                    <p class="text-gray-300">"Great variety of kitchen tools and fast shipping. The silicone spatulas are heat resistant and durable. Will definitely shop again!"</p>
+                    <h3 class="text-white font-semibold mt-4">- Anna Petrova</h3>
+                    <span class="text-xs text-yellow-400">🔪 Knives & Tools</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- footer -->
+   <footer class="text-white bg-gray-900 body-font bg-color" data-aos="fade-up" class="aos-init aos-animate">
+  <div class="container px-5 py-24 mx-auto flex md:items-start md:flex-row md:flex-nowrap flex-wrap flex-col">
+
+    <!-- Logo + About -->
+    <div class="w-64 flex-shrink-0 md:mx-0 mx-auto text-center md:text-left">
+      <a class="flex title-font font-medium items-center md:justify-start justify-center text-white">
+      <img src="./asset/logo.png" class="h-15" alt="">
+        <span class=" text-xl logo">Homixa</span>
+      </a>
+      <p class="mt-2 text-sm text-white">
+        Your one-stop shop for kitchen, appliances & home essentials.
+      </p>
+    </div>
+
+    <!-- Categories Section -->
+    <div class="flex-grow flex flex-wrap md:pl-20 mt-10 md:mt-0 text-center md:text-left">
+
+      <!-- Kitchen -->
+      <div class="lg:w-1/3 md:w-1/2 w-full px-4">
+        <h2 class="title-font font-medium text-white tracking-widest text-sm mb-3">KITCHEN</h2>
+        <nav class="list-none mb-10">
+          <li><a class="hover:text-white">Cookware</a></li>
+          <li><a class="hover:text-white">Knives & Tools</a></li>
+          <li><a class="hover:text-white">Food Storage</a></li>
+        </nav>
+      </div>
+
+      <!-- Appliances -->
+      <div class="lg:w-1/3 md:w-1/2 w-full px-4">
+        <h2 class="title-font font-medium text-white tracking-widest text-sm mb-3">APPLIANCES</h2>
+        <nav class="list-none mb-10">
+          <li><a class="hover:text-white">Refrigeration</a></li>
+          <li><a class="hover:text-white">Kitchen Appliances</a></li>
+          <li><a class="hover:text-white">Home Appliances</a></li>
+        </nav>
+      </div>
+
+      <!-- Home Essentials -->
+      <div class="lg:w-1/3 md:w-1/2 w-full px-4">
+        <h2 class="title-font font-medium text-white tracking-widest text-sm mb-3">HOME ESSENTIALS</h2>
+        <nav class="list-none mb-10">
+          <li><a class="hover:text-white">Laundry</a></li>
+          <li><a class="hover:text-white">Accessories</a></li>
+          <li><a class="hover:text-white">Other Essentials</a></li>
+        </nav>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="bg-gray-800 bg-opacity-75">
+    <div class="container mx-auto py-4 px-5 flex flex-wrap flex-col sm:flex-row">
+      <p class="text-gray-400 text-sm text-center sm:text-left">
+        © 2026 YourBrand — All Rights Reserved
+      </p>
+
+      <!-- Social Icons -->
+      <span class="inline-flex sm:ml-auto mt-2 sm:mt-0 justify-center sm:justify-start">
+        <a class="text-yellow-400 hover:text-white">FB</a>
+        <a class="ml-3 text-yellow-400 hover:text-white">TW</a>
+        <a class="ml-3 text-yellow-400 hover:text-white">IG</a>
+      </span>
+    </div>
+  </div>
+</footer>
+   <!-- footer -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="script.js"></script>
+
+<script>
+    AOS.init({ duration: 800, once: true });
+    
+    function showCartMessage() {
+        Swal.fire({ 
+            title: 'Shopping Cart', 
+            text: 'Your cart is ready! Visit our Shop page to explore Cookware, Refrigeration, Appliances, Food Storage, Knives & Tools, Laundry & Accessories.', 
+            icon: 'info', 
+            background: '#1f2937', 
+            color: '#fff', 
+            confirmButtonColor: '#fbbf24' 
+        });
+    }
+    
+    function performSearch(query) {
+        Swal.fire({ 
+            title: 'Search Testimonials', 
+            text: `Searching for "${query}" across customer reviews for Cookware, Refrigeration, Appliances, Food Storage, Knives & Tools, Laundry, and Accessories.`, 
+            icon: 'info', 
+            background: '#1f2937', 
+            color: '#fff' 
+        });
+    }
+    
+    document.querySelectorAll('#search-desktop, #search-mobile').forEach(input => {
+        input.addEventListener('keypress', function(e) {
+            if(e.key === 'Enter') {
+                let query = this.value.trim();
+                if(query) performSearch(query);
+                else Swal.fire({ text: 'Enter a category or product name to search testimonials', icon: 'warning', background: '#1f2937' });
+            }
+        });
+    });
+</script>
+    
+ </body>
+ </html>

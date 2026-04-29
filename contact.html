@@ -1,0 +1,355 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍽kitchen store</title>
+     <!-- flowbite -->
+   <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+ <link rel="stylesheet" href="style.css">
+ <!-- sweetalert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+ </head>
+ <body>
+
+  <!-- NAVBAR -->
+   
+
+<nav class="bg-neutral-primary fixed w-full z-20 top-0 start-0 border-b border-default bg-color">
+  <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+  <a href="index.html" class="flex items-center space-x-1 rtl:space-x-reverse">
+      <img src="./asset/logo.png" class="h-12 "  />
+      <span class="self-center text-xl text-heading font-bold whitespace-nowrap logo text-white">Homixa</span>
+  </a>
+  <div class="flex items-center md:order-2">
+    <button type="button" data-collapse-toggle="navbar-search" aria-controls="navbar-search" aria-expanded="false" class="flex items-center justify-center md:hidden text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-2 focus:ring-neutral-tertiary font-medium leading-5 rounded-base text-sm w-10 h-10 focus:outline-none">
+      <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+      <span class="sr-only">Search</span>
+    </button>
+    <label for="input-group-1" class="sr-only">Your Email</label>
+    <div class="relative hidden md:block">
+      <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+        <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+      </div>
+      <input type="text" id="input-group-1" class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-2.5 py-2 shadow-xs placeholder:text-body" placeholder="Search">
+    </div>
+    <button data-collapse-toggle="navbar-search" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary" aria-controls="navbar-search" aria-expanded="false">
+        <span class="sr-only">Open main menu</span>
+        <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"/></svg>
+    </button>
+  </div>
+    <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-search">
+      <div class="relative mt-3 md:hidden">
+        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+          <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+        </div>
+        <input type="text" id="input-group-1" class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-2.5 py-2 shadow-xs placeholder:text-body" placeholder="Search">
+      </div>
+      <ul class="font-bold flex flex-col p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary text-white">
+        <li>
+          <a href="index.html" class="block py-2 px-3 text-white font-bold  bg-brand rounded   md:bg-transparent md:text-fg-brand md:p-0" aria-current="page">Home</a>
+        </li>
+        <li>
+          <a href="about.html" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">About us</a>
+        </li>
+         <li>
+          <a href="shop.html" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent  ">Shop</a>
+        </li>
+        
+        
+        <li>
+          <a href="contact.html" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent active">Contact us</a>
+        </li>
+        <li>
+          <a href="testinomial.html" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Testimonials</a>
+        </li>
+              <!-- add to cart icon -->
+       <button><svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg></button>
+      </ul>
+    </div>
+  </div>
+</nav>
+    <!-- AI CHATBOT - Fixed Bottom Right -->
+<div class="chatbot-container">
+  <div class="chat-toggle-btn" id="chatToggleBtn">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <img src="./asset/roboy.png" alt="" class="robot">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      <path d="M8 10h.01M12 10h.01M16 10h.01"></path>
+    </svg>
+  </div>
+  <div class="chat-window hidden" id="chatWindow">
+    <div class="chat-header">
+      <h3>🤖 Homixa Assistant</h3>
+      <button class="close-chat" id="closeChatBtn">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot-message">👋 Hi! I'm your Homixa assistant. Ask me about Cookware, Refrigeration, Appliances, Food Storage, Knives & Tools, Laundry, or Accessories!</div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Ask me anything..." autocomplete="off">
+      <button id="sendChatBtn">Send</button>
+    </div>
+  </div>
+</div>
+<!-- COMBINED CONTACT SECTION: Feedback & Complaint Forms with Map -->
+<section class="text-gray-600 body-font relative bg-gray-900">
+    <div class="absolute inset-0 bg-gray-800 opacity-30">
+        <iframe width="100%" height="100%" frameborder="0" marginheight="0" marginwidth="0" title="map" scrolling="no" src="https://maps.google.com/maps?width=100%&height=600&hl=en&q=New%20York%20(Showroom)&ie=UTF8&t=&z=12&iwloc=B&output=embed" style="filter: grayscale(0.3) contrast(1.1) opacity(0.3);"></iframe>
+    </div>
+    
+    <div class="container px-5 py-16 mx-auto flex flex-wrap relative z-10">
+        <!-- Left Column: Feedback Form -->
+        <div class="lg:w-1/2 md:w-full p-4" data-aos="fade-right">
+            <div class="bg-white bg-opacity-95 rounded-2xl p-8 shadow-2xl contact-card">
+                <h2 class="text-gray-900 text-2xl mb-2 font-bold title-font">📝 Send Feedback</h2>
+                <p class="leading-relaxed mb-5 text-gray-600">We value your opinion! Help us improve our kitchen essentials collection.</p>
+                <div class="relative mb-4">
+                    <label for="feedback-email" class="leading-7 text-sm text-gray-600 font-medium">Email Address</label>
+                    <input type="email" id="feedback-email" name="email" class="w-full bg-white rounded-lg border border-gray-300 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200 text-base outline-none text-gray-700 py-2 px-4 transition-colors">
+                </div>
+                <div class="relative mb-4">
+                    <label for="feedback-message" class="leading-7 text-sm text-gray-600 font-medium">Your Feedback</label>
+                    <textarea id="feedback-message" name="message" class="w-full bg-white rounded-lg border border-gray-300 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200 h-28 text-base outline-none text-gray-700 py-2 px-4 resize-none"></textarea>
+                </div>
+                <div class="relative mb-4">
+                    <label class="leading-7 text-sm text-gray-600 font-medium">Category</label>
+                    <select id="feedback-category" class="w-full bg-white rounded-lg border border-gray-300 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200 text-base outline-none text-gray-700 py-2 px-4">
+                        <option value="Cookware">🍳 Cookware</option>
+                        <option value="Refrigeration">❄️ Refrigeration</option>
+                        <option value="Appliances">⚡ Appliances</option>
+                        <option value="Food Storage">🥡 Food Storage</option>
+                        <option value="Knives & Tools">🔪 Knives & Tools</option>
+                        <option value="Laundry">🧺 Laundry</option>
+                        <option value="Accessories">✨ Accessories</option>
+                        <option value="General">🏠 General</option>
+                    </select>
+                </div>
+                <button onclick="submitFeedback()" class="text-white bg-yellow-500 border-0 py-2 px-8 focus:outline-none hover:bg-yellow-600 rounded-lg text-lg font-semibold transition duration-300 w-full shadow-md">Submit Feedback ✨</button>
+                <p class="text-xs text-gray-500 mt-3 text-center">Your feedback helps us serve you better across all categories.</p>
+            </div>
+        </div>
+        
+        
+        <!-- Right Column: Complaint / Query Form -->
+        <div class="lg:w-1/2 md:w-full p-4" data-aos="fade-left">
+            <div class="bg-white bg-opacity-95 rounded-2xl p-8 shadow-2xl contact-card">
+                <h2 class="text-gray-900 text-2xl mb-2 font-bold title-font">⚠️ Report an Issue / Complaint</h2>
+                <p class="leading-relaxed mb-5 text-gray-600">Having trouble with a product? Let us resolve it quickly.</p>
+                <div class="relative mb-4">
+                    <label for="complaint-name" class="leading-7 text-sm text-gray-600 font-medium">Full Name</label>
+                    <input type="text" id="complaint-name" name="name" class="w-full bg-white rounded-lg border border-gray-300 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200 text-base outline-none text-gray-700 py-2 px-4">
+                </div>
+                <div class="relative mb-4">
+                    <label for="complaint-email" class="leading-7 text-sm text-gray-600 font-medium">Email Address</label>
+                    <input type="email" id="complaint-email" name="email" class="w-full bg-white rounded-lg border border-gray-300 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200 text-base outline-none text-gray-700 py-2 px-4">
+                </div>
+                <div class="relative mb-4">
+                    <label for="complaint-subject" class="leading-7 text-sm text-gray-600 font-medium">Product Category</label>
+                    <select id="complaint-subject" class="w-full bg-white rounded-lg border border-gray-300 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200 text-base outline-none text-gray-700 py-2 px-4">
+                        <option value="Cookware">🍳 Cookware Issue</option>
+                        <option value="Refrigeration">❄️ Refrigeration Issue</option>
+                        <option value="Appliances">⚡ Appliances Issue</option>
+                        <option value="Food Storage">🥡 Food Storage Issue</option>
+                        <option value="Knives & Tools">🔪 Knives & Tools Issue</option>
+                        <option value="Laundry">🧺 Laundry Issue</option>
+                        <option value="Accessories">✨ Accessories Issue</option>
+                    </select>
+                </div>
+                <div class="relative mb-4">
+                    <label for="complaint-message" class="leading-7 text-sm text-gray-600 font-medium">Describe your issue</label>
+                    <textarea id="complaint-message" name="message" class="w-full bg-white rounded-lg border border-gray-300 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200 h-24 text-base outline-none text-gray-700 py-2 px-4 resize-none"></textarea>
+                </div>
+                <button onclick="submitComplaint()" class="text-white bg-red-600 border-0 py-2 px-8 focus:outline-none hover:bg-red-700 rounded-lg text-lg font-semibold transition duration-300 w-full shadow-md">Submit Complaint 🔧</button>
+                <p class="text-xs text-gray-500 mt-3 text-center">We'll get back to you within 24-48 hours.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ADDRESS & CONTACT INFO SECTION with categories mapping -->
+<section class="text-gray-400 bg-gray-900 body-font">
+    <div class="container px-5 py-16 mx-auto">
+      <h1 class="hero text-yellow-500 m-4">ADDRESS & CONTACT INFORMATION</h1>
+        <div class="flex flex-wrap -m-4 text-center" data-aos="fade-up">
+          
+            <div class="p-4 lg:w-1/4 md:w-1/2 w-full">
+
+                <div class="h-full bg-gray-800 bg-opacity-50 rounded-xl p-6 hover:bg-opacity-70 transition">
+                    <div class="text-yellow-400 text-3xl mb-3">📍</div>
+                    <h2 class="title-font font-medium text-lg text-white">Visit Our Showroom</h2>
+                    <p class="leading-relaxed">123 Kitchen Avenue, Culinary District, NY 10001<br>Explore Cookware, Appliances & Accessories in person.</p>
+                </div>
+            </div>
+            <div class="p-4 lg:w-1/4 md:w-1/2 w-full">
+                <div class="h-full bg-gray-800 bg-opacity-50 rounded-xl p-6 hover:bg-opacity-70 transition">
+                    <div class="text-yellow-400 text-3xl mb-3">📞</div>
+                    <h2 class="title-font font-medium text-lg text-white">Call / WhatsApp</h2>
+                    <p class="leading-relaxed">+1 (800) 456-7890<br>Mon-Sat: 9AM - 8PM</p>
+                </div>
+            </div>
+            <div class="p-4 lg:w-1/4 md:w-1/2 w-full">
+                <div class="h-full bg-gray-800 bg-opacity-50 rounded-xl p-6 hover:bg-opacity-70 transition">
+                    <div class="text-yellow-400 text-3xl mb-3">✉️</div>
+                    <h2 class="title-font font-medium text-lg text-white">Email Support</h2>
+                    <p class="leading-relaxed">support@homixa.com<br>sales@homixa.com</p>
+                </div>
+            </div>
+            <div class="p-4 lg:w-1/4 md:w-1/2 w-full">
+                <div class="h-full bg-gray-800 bg-opacity-50 rounded-xl p-6 hover:bg-opacity-70 transition">
+                    <div class="text-yellow-400 text-3xl mb-3">⏱️</div>
+                    <h2 class="title-font font-medium text-lg text-white">Support Hours</h2>
+                    <p class="leading-relaxed">24/7 Online Support<br>For all 7 categories: Cookware, Refrigeration, Appliances, Storage, Knives, Laundry, Accessories</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MAP & STORE LOCATION section -->
+<section class="text-gray-400 bg-gray-900 body-font">
+  <h1 class="hero text-yellow-500 ">Map location</h1>
+    <div class="container px-5 py-8 mx-auto">
+        <div class="rounded-2xl overflow-hidden shadow-2xl" data-aos="zoom-in">
+            <iframe width="100%" height="400" frameborder="0" style="border:0; filter: brightness(0.95) contrast(1.05);" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=Empire+State+Building+New+York&zoom=15" allowfullscreen></iframe>
+        </div>
+    </div>
+</section>
+
+<!-- footer -->
+   <footer class="text-white bg-gray-900 body-font bg-color" data-aos="fade-up" class="aos-init aos-animate">
+  <div class="container px-5 py-24 mx-auto flex md:items-start md:flex-row md:flex-nowrap flex-wrap flex-col">
+
+    <!-- Logo + About -->
+    <div class="w-64 flex-shrink-0 md:mx-0 mx-auto text-center md:text-left">
+      <a class="flex title-font font-medium items-center md:justify-start justify-center text-white">
+      <img src="./asset/logo.png" class="h-15" alt="">
+        <span class=" text-xl logo">Homixa</span>
+      </a>
+      <p class="mt-2 text-sm text-white">
+        Your one-stop shop for kitchen, appliances & home essentials.
+      </p>
+    </div>
+
+    <!-- Categories Section -->
+    <div class="flex-grow flex flex-wrap md:pl-20 mt-10 md:mt-0 text-center md:text-left">
+
+      <!-- Kitchen -->
+      <div class="lg:w-1/3 md:w-1/2 w-full px-4">
+        <h2 class="title-font font-medium text-white tracking-widest text-sm mb-3">KITCHEN</h2>
+        <nav class="list-none mb-10">
+          <li><a class="hover:text-white">Cookware</a></li>
+          <li><a class="hover:text-white">Knives & Tools</a></li>
+          <li><a class="hover:text-white">Food Storage</a></li>
+        </nav>
+      </div>
+
+      <!-- Appliances -->
+      <div class="lg:w-1/3 md:w-1/2 w-full px-4">
+        <h2 class="title-font font-medium text-white tracking-widest text-sm mb-3">APPLIANCES</h2>
+        <nav class="list-none mb-10">
+          <li><a class="hover:text-white">Refrigeration</a></li>
+          <li><a class="hover:text-white">Kitchen Appliances</a></li>
+          <li><a class="hover:text-white">Home Appliances</a></li>
+        </nav>
+      </div>
+
+      <!-- Home Essentials -->
+      <div class="lg:w-1/3 md:w-1/2 w-full px-4">
+        <h2 class="title-font font-medium text-white tracking-widest text-sm mb-3">HOME ESSENTIALS</h2>
+        <nav class="list-none mb-10">
+          <li><a class="hover:text-white">Laundry</a></li>
+          <li><a class="hover:text-white">Accessories</a></li>
+          <li><a class="hover:text-white">Other Essentials</a></li>
+        </nav>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="bg-gray-800 bg-opacity-75">
+    <div class="container mx-auto py-4 px-5 flex flex-wrap flex-col sm:flex-row">
+      <p class="text-gray-400 text-sm text-center sm:text-left">
+        © 2026 YourBrand — All Rights Reserved
+      </p>
+
+      <!-- Social Icons -->
+      <span class="inline-flex sm:ml-auto mt-2 sm:mt-0 justify-center sm:justify-start">
+        <a class="text-yellow-400 hover:text-white">FB</a>
+        <a class="ml-3 text-yellow-400 hover:text-white">TW</a>
+        <a class="ml-3 text-yellow-400 hover:text-white">IG</a>
+      </span>
+    </div>
+  </div>
+</footer>
+   <!-- footer -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="script.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+    
+    // Feedback submission
+    function submitFeedback() {
+        const email = document.getElementById('feedback-email').value;
+        const message = document.getElementById('feedback-message').value;
+        const category = document.getElementById('feedback-category').value;
+        if (!email || !message) {
+            Swal.fire({ title: 'Missing Info', text: 'Please fill email and feedback message.', icon: 'warning', background: '#1f2937', color: '#fff' });
+            return;
+        }
+        Swal.fire({ title: 'Thank You!', text: `Your feedback on ${category} has been recorded. We appreciate you!`, icon: 'success', background: '#1f2937', color: '#fff' });
+        document.getElementById('feedback-email').value = '';
+        document.getElementById('feedback-message').value = '';
+    }
+    
+    // Complaint submission
+    function submitComplaint() {
+        const name = document.getElementById('complaint-name').value;
+        const email = document.getElementById('complaint-email').value;
+        const subject = document.getElementById('complaint-subject').value;
+        const message = document.getElementById('complaint-message').value;
+        if (!name || !email || !message) {
+            Swal.fire({ title: 'Missing Fields', text: 'Please fill name, email, and issue details.', icon: 'warning', background: '#1f2937', color: '#fff' });
+            return;
+        }
+        Swal.fire({ title: 'Complaint Received', text: `We have received your issue regarding ${subject}. Our team will reach out within 24h.`, icon: 'info', background: '#1f2937', color: '#fff' });
+        document.getElementById('complaint-name').value = '';
+        document.getElementById('complaint-email').value = '';
+        document.getElementById('complaint-message').value = '';
+    }
+    
+    function showCartMessage() {
+        Swal.fire({ title: 'Shopping Cart', text: 'Your cart is ready! Visit our Shop page to explore Cookware, Refrigeration, Appliances, Food Storage, Knives & Tools, Laundry & Accessories.', icon: 'info', background: '#1f2937', color: '#fff', confirmButtonColor: '#fbbf24' });
+    }
+    
+    // Search functionality
+    function performSearch(query) {
+        Swal.fire({ title: 'Search Homixa', text: `Searching for "${query}" across all categories: Cookware, Refrigeration, Appliances, Food Storage, Knives & Tools, Laundry, Accessories.`, icon: 'info', background: '#1f2937', color: '#fff' });
+    }
+    
+    document.querySelectorAll('#search-desktop, #search-mobile').forEach(input => {
+        input.addEventListener('keypress', function(e) {
+            if(e.key === 'Enter') {
+                let query = this.value.trim();
+                if(query) performSearch(query);
+                else Swal.fire({ text: 'Enter a product name or category', icon: 'warning', background: '#1f2937' });
+            }
+        });
+    });
+    
+    // For footer links to shop with filter (if shop page exists)
+    window.filterShopCategory = function(cat) {
+        Swal.fire({ title: 'Browse Products', text: `Explore our ${cat} collection at Homixa Shop.`, icon: 'success', background: '#1f2937', color: '#fff' });
+        window.location.href = 'shop.html';
+    };
+    
+    console.log("Homixa Contact Page - Categories: Cookware, Refrigeration, Appliances, Food Storage, Knives & Tools, Laundry, Accessories");
+</script>
+    
+ </body>
+ </html>

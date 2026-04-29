@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍽Kitchen Store</title>
+ 
+     
+ <!-- flowbite -->
+   <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+ <link rel="stylesheet" href="style.css">
+ <!-- sweetalert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f5f5;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: #222;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    /* CATEGORY SLIDER (UNDER NAVBAR) */
+    .marquee {
+      overflow: hidden;
+      white-space: nowrap;
+      background: #fff;
+      padding: 12px 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .marquee-content {
+      display: inline-block;
+      animation: scroll 15s linear infinite;
+    }
+
+    .item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 25px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .item img {
+      width: 35px;
+      height: 35px;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* OPTIONAL: pause on hover */
+    .marquee:hover .marquee-content {
+      animation-play-state: paused;
+    }
+    /* IMAGE SLIDER */
+    .slider {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      overflow: hidden;
+    }
+
+    .slides {
+      display: flex;
+      width: 300%;
+      height: 100%;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slides img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .dots {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .dot {
+      height: 10px;
+      width: 10px;
+      margin: 5px;
+      background: #ccc;
+      display: inline-block;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .active {
+      background: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+   
+
+<nav class="bg-neutral-primary fixed w-full z-20 top-0 start-0 border-b border-default bg-color">
+  <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+  <a href="#/" class="flex items-center space-x-1 rtl:space-x-reverse">
+      <img src="./asset/logo.png" class="h-12 "  />
+      <span class="self-center text-xl text-heading font-bold whitespace-nowrap logo text-white">Homixa</span>
+  </a>
+  <div class="flex items-center md:order-2">
+    <button type="button" data-collapse-toggle="navbar-search" aria-controls="navbar-search" aria-expanded="false" class="flex items-center justify-center md:hidden text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-2 focus:ring-neutral-tertiary font-medium leading-5 rounded-base text-sm w-10 h-10 focus:outline-none">
+      <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+      <span class="sr-only">Search </span>
+    </button>
+    <label for="input-group-1" class="sr-only">Your Email</label>
+    <div class="relative hidden md:block">
+      <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+        <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+      </div>
+      <input type="text" id="input-group-1" class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-2.5 py-2 shadow-xs placeholder:text-body" placeholder="Search">
+
+
+    </div>
+    <button data-collapse-toggle="navbar-search" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary" aria-controls="navbar-search" aria-expanded="false">
+        <span class="sr-only">Open main menu</span>
+        <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"/></svg>
+    </button>
+  </div>
+    <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-search">
+      <div class="relative mt-3 md:hidden">
+        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+          <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+        </div>
+        <input type="text" id="input-group-1" class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-2.5 py-2 shadow-xs placeholder:text-body" placeholder="Search">
+      </div>
+      <ul class="font-bold flex flex-col p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary text-white">
+        <li>
+          <a href="#" class="block py-2 px-3 text-white font-bold  bg-brand rounded  border-b-4 border-yellow-500 md:bg-transparent md:text-fg-brand md:p-0" aria-current="page">Home</a>
+        </li>
+        <li>
+          <a href="about.html" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent ">About us</a>
+        </li>
+         <li>
+          <a href="shop.html" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Shop</a>
+        </li>
+       
+        <li>
+          <a href="contact.html" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Contact us</a>
+        </li>
+        <li>
+          <a href="testinomial.html" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Testimonials</a>
+        </li>
+              <!-- add to cart icon -->
+       <button><svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg></button>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- hero -->
+ <section class="text-gray-400 bg-gray-900 body-font bg-color " data-aos="fade-up" class="aos-init aos-animate" >
+  <div class="container mx-auto flex px-5 py-24 md:flex-row flex-col items-center ">
+    <div class="lg:flex-grow md:w-1/2 lg:pr-24 md:pr-16 flex flex-col md:items-start md:text-left mb-16 md:mb-0 items-center text-center ">
+      <h1 class="title-font sm:text-4xl text-3xl mb-4 font-medium text-white hero mt-30">Master the Art of  home essentials.
+       
+      </h1>
+      <p class="mb-8 leading-relaxed ">Copper mug try-hard pitchfork pour-over freegan heirloom neutra air plant cold-pressed tacos poke beard tote bag. Heirloom echo park mlkshk tote bag selvage hot chicken authentic tumeric truffaut hexagon try-hard chambray. Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia soluta suscipit optio odit id illo nobis repellat exercitationem iure temporibus. </p>
+      <div class="flex justify-center">
+        <button class="inline-flex text-white bg-yellow-500 border-1 border-white py-2 px-6 focus:outline-none hover:bg-yellow-600 rounded-lg text-lg shadow-lg hover:shadow-yellow-500/75 hover:cursor-pointer">Shop Now</button>
+        <button class="ml-4 inline-flex text-white bg-gray-800 border-1 border-white py-2 px-6 focus:outline-none hover:bg-gray-700 hover:text-white rounded-lg text-lg shadow-lg hover:shadow-gray-500/75 hover:cursor-pointer">Explore</button>
+      </div>
+    </div>
+    <div class="lg:max-w-lg lg:w-full md:w-1/2 w-5/6 mt-15 border-4 border-gray-500 shadow-lg shadow-yellow-500/50 hover:shadow-yellow-500/75 hover:scale-105 transition duration-300 rounded-lg">
+      <img class="object-cover object-center rounded" alt="hero" src="./asset/hero.png">
+    </div>
+  </div>
+</section>
+ <!-- hero -->
+
+   
+   
+
+  <!-- IMAGE SLIDER
+  <div class="slider">
+    <div class="slides" id="slides">
+      <img src="https://picsum.photos/id/1015/1200/400" />
+      <img src="https://picsum.photos/id/1016/1200/400" />
+      <img src="https://picsum.photos/id/1018/1200/400" />
+    </div>  -->
+
+    <!-- <div class="dots">
+      <span class="dot active" onclick="goToSlide(0)"></span>
+      <span class="dot" onclick="goToSlide(1)"></span>
+      <span class="dot" onclick="goToSlide(2)"></span>
+    </div>
+  </div> -->
+
+  <!-- CATEGORY SLIDER UNDER NAVBAR -->
+  <div class="marquee  ">
+    <div class="marquee-content ">
+
+      <!-- <div class="item font-bold"><img src="https://img.icons8.com/ios/100/pot.png"/> Cookware</div> -->
+      <div class="item"><img src="https://img.icons8.com/ios/100/fridge.png"/> Refrigeration</div>
+      <div class="item"><img src="https://img.icons8.com/ios/100/blender.png"/> Appliances</div>
+      <div class="item"><img src="https://img.icons8.com/ios/100/box.png"/> Food Storage</div>
+      <div class="item"><img src="https://img.icons8.com/ios/100/knife.png"/> Knives & Tools</div>
+      <div class="item"><img src="https://img.icons8.com/ios/100/washing-machine.png"/> Laundry</div>
+      <div class="item"><img src="https://img.icons8.com/ios/100/settings.png"/> Accessories</div>
+
+      <!-- duplicate for smooth loop -->
+      <!-- <div class="item"><img src="https://img.icons8.com/ios/100/pot.png"/> Cookware</div> -->
+      <div class="item"><img src="https://img.icons8.com/ios/100/fridge.png"/> Refrigeration</div>
+      <div class="item"><img src="https://img.icons8.com/ios/100/blender.png"/> Appliances</div>
+      <div class="item"><img src="https://img.icons8.com/ios/100/box.png"/> Food Storage</div>
+      <div class="item"><img src="https://img.icons8.com/ios/100/knife.png"/> Knives & Tools</div>
+      <div class="item"><img src="https://img.icons8.com/ios/100/washing-machine.png"/> Laundry</div>
+      <div class="item"><img src="https://img.icons8.com/ios/100/settings.png"/> Accessories</div>
+
+    </div>
+  </div>
+
+  <!-- cards -->
+   <section class="text-black bg-white body-font">
+  <div class="container px-5 py-24 mx-auto">
+    <div class="flex flex-col" data-aos="fade-up" class="aos-init aos-animate">
+      <div class="h-1 bg-gray-800 rounded overflow-hidden">
+        <div class="w-24 h-full bg-green-500"></div>
+      </div>
+      <div class="flex flex-wrap sm:flex-row flex-col py-6 mb-12">
+        <h1 class="sm:w-2/5  font-bold title-font text-3xl mb-2 sm:mb-0 text">Crafted with Excellent material.</h1>
+        <p class="sm:w-3/5 leading-relaxed text-base sm:pl-10 pl-0">Street art subway tile salvia four dollar toast bitters selfies quinoa yuccie synth meditation iPhone intelligentsia prism tofu. Viral gochujang bitters dreamcatcher.</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap sm:-m-4 -mx-4 -mb-10 -mt-4" data-aos="fade-right" class="aos-init aos-animate">
+      <div class="p-4 md:w-1/3 sm:mb-0 mb-6 shadow-lg shadow-yellow-500/50 hover:shadow-yellow-500/75 hover:scale-105 transition duration-300 rounded-lg">
+        <div class="rounded-lg h-64 overflow-hidden">
+          <img alt="content" class="object-cover object-center h-full w-full" src="./asset/1.jpg">
+        </div>
+        <h2 class="text-xl font-medium title-font text-white mt-5">Shooting Stars</h2>
+        <p class="text-base leading-relaxed mt-2">Swag shoindxgoitch literally meditation subway tile tumblr cold-pressed. Gastropub street art beard dreamcatcher neutra, ethical XOXO lumbersexual.</p>
+        <button class="text-green-800 inline-flex items-center mt-3 border border-green-800 hover:bg-green-800 hover:text-white rounded-lg shadow-lg shadow-yellow-500/50 hover:shadow-yellow-500/75 hover:scale-105 transition duration-300 px-5 font-bold hover:cursor-pointer ml-30 mb-5">Add to Cart
+          <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-2" viewBox="0 0 24 24">
+            <path d="M5 12h14M12 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="p-4 md:w-1/3 sm:mb-0 mb-6 shadow-lg shadow-yellow-500/50 hover:shadow-yellow-500/75 hover:scale-105 transition duration-300 rounded-lg">
+        <div class="rounded-lg h-64 overflow-hidden">
+          <img alt="content" class="object-cover object-center h-[400px] w-full" src="./asset/2.jpg">
+        </div>
+        <h2 class="text-xl font-medium title-font text-white mt-5">The Catalyzer</h2>
+        <p class="text-base leading-relaxed mt-2">Swag shoindxigoitch literally meditation subway tile tumblr cold-pressed. Gastropub street art beard dreamcatcher neutra, ethical XOXO lumbersexual.</p>
+        <button class="text-green-800 inline-flex items-center mt-3 border border-green-800 hover:bg-green-800 hover:text-white rounded-lg shadow-lg shadow-yellow-500/50 hover:shadow-yellow-500/75 hover:scale-105 transition duration-300 px-5 font-bold hover:cursor-pointer ml-30 mb-5">Add to Cart
+          <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-2" viewBox="0 0 24 24">
+            <path d="M5 12h14M12 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="p-4 md:w-1/3 sm:mb-0 mb-6  shadow-lg shadow-yellow-500/50 hover:shadow-yellow-500/75 hover:scale-105 transition duration-300 rounded-lg">
+        <div class="rounded-lg h-64 overflow-hidden">
+          <img alt="content" class="object-cover object-center h-[400px] w-[400px]" src="./asset/3.jpg">
+        </div>
+        <h2 class="text-xl font-medium title-font text-white mt-5">The 400 Blows</h2>
+        <p class="text-base leading-relaxed mt-2">Swag shoindegoitch literally meditation subway tile tumblr cold-pressed. Gastropub street art beard dreamcatcher neutra, ethical XOXO lumbersexual.</p>
+        <button class="text-green-800 inline-flex items-center mt-3 border border-green-800 hover:bg-green-800 hover:text-white rounded-lg shadow-lg shadow-yellow-500/50 hover:shadow-yellow-500/75 hover:scale-105 transition duration-300 px-5 font-bold hover:cursor-pointer ml-30 mb-5">Add to Cart
+          <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-2" viewBox="0 0 24 24">
+            <path d="M5 12h14M12 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+    <!-- AI CHATBOT - Fixed Bottom Right -->
+<div class="chatbot-container">
+  <div class="chat-toggle-btn" id="chatToggleBtn">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <img src="./asset/roboy.png" alt="" class="robot">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      <path d="M8 10h.01M12 10h.01M16 10h.01"></path>
+    </svg>
+  </div>
+  <div class="chat-window hidden" id="chatWindow">
+    <div class="chat-header">
+      <h3>🤖 Homixa Assistant</h3>
+      <button class="close-chat" id="closeChatBtn">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot-message">👋 Hi! I'm your Homixa assistant. Ask me about Cookware, Refrigeration, Appliances, Food Storage, Knives & Tools, Laundry, or Accessories!</div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Ask me anything..." autocomplete="off">
+      <button id="sendChatBtn">Send</button>
+    </div>
+  </div>
+</div>
+
+<!-- post -->
+ <!-- <section class="text-gray-400 bg-gray-900 body-font">
+  <div class="container px-5 py-24 mx-auto flex flex-wrap">
+    <div class="lg:w-1/2 w-full mb-10 lg:mb-0 rounded-lg overflow-hidden">
+      <img alt="feature" class="object-cover object-center h-full w-full" src="https://dummyimage.com/460x500">
+    </div>
+    <div class="flex flex-col flex-wrap lg:py-6 -mb-10 lg:w-1/2 lg:pl-12 lg:text-left text-center">
+      <div class="flex flex-col mb-10 lg:items-start items-center">
+        <div class="w-12 h-12 inline-flex items-center justify-center rounded-full bg-gray-800 text-green-400 mb-5">
+          <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-6 h-6" viewBox="0 0 24 24">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+          </svg>
+        </div>
+        <div class="flex-grow">
+          <h2 class="text-white text-lg title-font font-medium mb-3">Shooting Stars</h2>
+          <p class="leading-relaxed text-base">Blue bottle crucifix vinyl post-ironic four dollar toast vegan taxidermy. Gastropub indxgo juice poutine.</p>
+          <a class="mt-3 text-green-400 inline-flex items-center">Learn More
+            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-2" viewBox="0 0 24 24">
+              <path d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="flex flex-col mb-10 lg:items-start items-center">
+        <div class="w-12 h-12 inline-flex items-center justify-center rounded-full bg-gray-800 text-green-400 mb-5">
+          <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-6 h-6" viewBox="0 0 24 24">
+            <circle cx="6" cy="6" r="3"></circle>
+            <circle cx="6" cy="18" r="3"></circle>
+            <path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"></path>
+          </svg>
+        </div>
+        <div class="flex-grow">
+          <h2 class="text-white text-lg title-font font-medium mb-3">The Catalyzer</h2>
+          <p class="leading-relaxed text-base">Blue bottle crucifix vinyl post-ironic four dollar toast vegan taxidermy. Gastropub indxgo juice poutine.</p>
+          <a class="mt-3 text-green-400 inline-flex items-center">Learn More
+            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-2" viewBox="0 0 24 24">
+              <path d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="flex flex-col mb-10 lg:items-start items-center">
+        <div class="w-12 h-12 inline-flex items-center justify-center rounded-full bg-gray-800 text-green-400 mb-5">
+          <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-6 h-6" viewBox="0 0 24 24">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <div class="flex-grow">
+          <h2 class="text-white text-lg title-font font-medium mb-3">Neptune</h2>
+          <p class="leading-relaxed text-base">Blue bottle crucifix vinyl post-ironic four dollar toast vegan taxidermy. Gastropub indxgo juice poutine.</p>
+          <a class="mt-3 text-green-400 inline-flex items-center">Learn More
+            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4 ml-2" viewBox="0 0 24 24">
+              <path d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+ <!-- post -->
+   
+
+  <!-- footer -->
+   <footer class="text-white bg-gray-900 body-font bg-color" data-aos="fade-up" class="aos-init aos-animate">
+  <div class="container px-5 py-24 mx-auto flex md:items-start md:flex-row md:flex-nowrap flex-wrap flex-col">
+
+    <!-- Logo + About -->
+    <div class="w-64 flex-shrink-0 md:mx-0 mx-auto text-center md:text-left">
+      <a class="flex title-font font-medium items-center md:justify-start justify-center text-white">
+      <img src="./asset/logo.png" class="h-15" alt="">
+        <span class=" text-xl logo">Homixa</span>
+      </a>
+      <p class="mt-2 text-sm text-white">
+        Your one-stop shop for kitchen, appliances & home essentials.
+      </p>
+    </div>
+
+    <!-- Categories Section -->
+    <div class="flex-grow flex flex-wrap md:pl-20 mt-10 md:mt-0 text-center md:text-left">
+
+      <!-- Kitchen -->
+      <div class="lg:w-1/3 md:w-1/2 w-full px-4">
+        <h2 class="title-font font-medium text-white tracking-widest text-sm mb-3">KITCHEN</h2>
+        <nav class="list-none mb-10">
+          <li><a class="hover:text-white">Cookware</a></li>
+          <li><a class="hover:text-white">Knives & Tools</a></li>
+          <li><a class="hover:text-white">Food Storage</a></li>
+        </nav>
+      </div>
+
+      <!-- Appliances -->
+      <div class="lg:w-1/3 md:w-1/2 w-full px-4">
+        <h2 class="title-font font-medium text-white tracking-widest text-sm mb-3">APPLIANCES</h2>
+        <nav class="list-none mb-10">
+          <li><a class="hover:text-white">Refrigeration</a></li>
+          <li><a class="hover:text-white">Kitchen Appliances</a></li>
+          <li><a class="hover:text-white">Home Appliances</a></li>
+        </nav>
+      </div>
+
+      <!-- Home Essentials -->
+      <div class="lg:w-1/3 md:w-1/2 w-full px-4">
+        <h2 class="title-font font-medium text-white tracking-widest text-sm mb-3">HOME ESSENTIALS</h2>
+        <nav class="list-none mb-10">
+          <li><a class="hover:text-white">Laundry</a></li>
+          <li><a class="hover:text-white">Accessories</a></li>
+          <li><a class="hover:text-white">Other Essentials</a></li>
+        </nav>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="bg-gray-800 bg-opacity-75">
+    <div class="container mx-auto py-4 px-5 flex flex-wrap flex-col sm:flex-row">
+      <p class="text-gray-400 text-sm text-center sm:text-left">
+        © 2026 YourBrand — All Rights Reserved
+      </p>
+
+      <!-- Social Icons -->
+      <span class="inline-flex sm:ml-auto mt-2 sm:mt-0 justify-center sm:justify-start">
+        <a class="text-yellow-400 hover:text-white">FB</a>
+        <a class="ml-3 text-yellow-400 hover:text-white">TW</a>
+        <a class="ml-3 text-yellow-400 hover:text-white">IG</a>
+      </span>
+    </div>
+  </div>
+</footer>
+   <!-- footer -->
+
+  
+
+  <script>
+    let currentIndex = 0;
+    const slides = document.getElementById('slides');
+    const dots = document.querySelectorAll('.dot');
+
+    function showSlide(index) {
+      currentIndex = index;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+
+      dots.forEach(dot => dot.classList.remove('active'));
+      dots[index].classList.add('active');
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % 3;
+      showSlide(currentIndex);
+    }
+
+    function goToSlide(index) {
+      showSlide(index);
+    }
+
+    setInterval(nextSlide, 3000);
+  </script>
+   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
